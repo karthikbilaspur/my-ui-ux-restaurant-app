@@ -1,0 +1,135 @@
+/* src/components/MenuItem/MenuItem.css */
+.app__menuitem {
+    display: flex;
+    flex-direction: column; /* Stack image and content vertically */
+    margin: 1.5rem 0; /* More spacing for enhanced items */
+    width: 100%;
+    max-width: 400px; /* Limit individual item width for better layout */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+    border-radius: 8px;
+    overflow: hidden; /* Ensures image corners are rounded */
+    background-color: var(--color-black); /* Item background */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+    transition: transform 0.3s ease-in-out;
+}
+
+.app__menuitem:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+}
+
+.app__menuitem-img {
+    width: 100%;
+    height: 200px; /* Fixed height for consistent image sizes */
+    overflow: hidden;
+}
+
+.app__menuitem-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the area without distorting aspect ratio */
+    display: block; /* Remove extra space below image */
+}
+
+.app__menuitem-content {
+    padding: 1.5rem; /* Padding inside the content area */
+    flex: 1; /* Allow content to grow */
+    display: flex;
+    flex-direction: column;
+}
+
+.app__menuitem-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 0.5rem; /* Space between head and sub-description */
+}
+
+.app__menuitem-name {
+    flex: 1;
+}
+
+.app__menuitem-name p {
+    color: var(--color-golden);
+    font-size: 20px; /* Slightly larger title */
+    line-height: 28px;
+    text-transform: capitalize;
+}
+
+.app__menuitem-dash {
+    width: 90px;
+    height: 1px;
+    background-color: var(--color-grey);
+    margin: 0 1rem;
+}
+
+.app__menuitem-price p {
+    color: var(--color-white);
+    font-size: 20px; /* Consistent with title size */
+    line-height: 28px;
+}
+
+.app__menuitem-sub {
+    margin-bottom: 1rem; /* Space before rating/button */
+}
+
+.app__menuitem-sub p {
+    color: var(--color-grey);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.app__menuitem-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto; /* Pushes footer content to the bottom if content is dynamic */
+    padding-top: 1rem; /* Space from description */
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Separator line */
+}
+
+.app__menuitem-rating {
+    display: flex;
+    align-items: center;
+}
+
+.app__menuitem-star {
+    color: var(--color-grey); /* Default star color */
+    margin-right: 2px;
+    font-size: 16px;
+}
+
+.app__menuitem-star.filled {
+    color: var(--color-golden); /* Filled star color */
+}
+
+/* Modifier for a smaller button */
+.custom__button.small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 650px) {
+    .app__menuitem {
+        max-width: 100%; /* Full width on small screens */
+    }
+    .app__menuitem-head {
+        flex-wrap: wrap;
+    }
+    .app__menuitem-dash {
+        width: 60px;
+        margin: 0.5rem 1rem; /* Adjust margin if it wraps */
+    }
+    .app__menuitem-name, .app__menuitem-price {
+        flex: none; /* Prevent name/price from collapsing too much */
+    }
+    .app__menuitem-name p, .app__menuitem-price p {
+        font-size: 18px;
+    }
+    .app__menuitem-footer {
+        flex-direction: column; /* Stack rating and button vertically */
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}

@@ -1,0 +1,115 @@
+/* src/containers/Chef/Chef.css */
+.app__chef-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 3rem;
+}
+
+.app__chef-content_quote {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+
+.app__chef-content_quote img {
+    width: 47px;
+    height: 40px;
+    margin: 0 1rem 1rem 0;
+}
+
+.app__chef-content_quote p:first-child {
+    font-family: var(--font-alt); /* Override p__opensans if needed */
+    font-weight: normal;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.04em;
+    color: var(--color-grey);
+}
+
+.app__chef-content p {
+    font-size: 16px;
+    line-height: 28px;
+    letter-spacing: 0.04em;
+    color: var(--color-grey);
+}
+
+.app__chef-sign {
+    width: 100%;
+    margin-top: 3rem;
+}
+
+.app__chef-sign p:first-child {
+    font-family: var(--font-base);
+    color: var(--color-golden);
+    font-weight: 400;
+    font-size: 35px;
+    line-height: 48.5px;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+}
+
+.app__chef-sign img {
+    width: 235px;
+    margin-top: 3rem;
+}
+
+/* Common Wrapper Styling (often in global or a layout CSS) */
+.app__wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Example: full viewport height */
+}
+
+.app__wrapper_info {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.app__wrapper_img {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app__wrapper_img img {
+    width: 80%; /* Adjust size of image within wrapper */
+}
+
+.app__wrapper_img-reverse {
+    flex-direction: row-reverse;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 2000px) {
+    .app__wrapper_img img {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .app__wrapper {
+        flex-direction: column;
+    }
+
+    .app__wrapper_img {
+        margin: 3rem 0 0;
+    }
+    .app__wrapper_img-reverse {
+        margin: 0 0 3rem;
+    }
+    .app__wrapper_img img {
+        width: 60%;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .app__wrapper_img img {
+        width: 80%;
+    }
+}

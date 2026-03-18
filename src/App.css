@@ -1,0 +1,15 @@
+/* src/App.css */
+/* This file is typically for very broad, app-wide styles or overrides.
+   Most component-specific styles go into their own CSS files. */
+
+/* Example: a smooth scroll for the entire app */
+html {
+  scroll-behavior: smooth;
+}
+
+/* You might want to define a min-height for the main app container */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

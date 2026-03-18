@@ -1,0 +1,176 @@
+/* src/components/Navbar/Navbar.css */
+.app__navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-black); /* Global black color */
+    padding: 1rem 2rem;
+}
+
+.app__navbar-logo {
+    display: flex; /* To align logo and potentially text */
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.app__navbar-logo img {
+    width: 150px; /* Adjust logo size */
+}
+
+/* Main Navigation Links */
+.app__navbar-links {
+    flex: 1; /* Allows links to take up available space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none; /* Remove bullet points */
+}
+
+.app__navbar-links li {
+    margin: 0 1rem;
+    cursor: pointer;
+}
+
+.app__navbar-links li:hover {
+    color: var(--color-grey); /* Hover effect */
+}
+
+.app__navbar-links li a {
+    color: var(--color-white);
+    text-decoration: none; /* Remove underline from links */
+    transition: color 0.3s ease;
+}
+
+.app__navbar-links li a:hover {
+    color: var(--color-golden); /* Golden on hover */
+}
+
+/* Login/Reservation Section */
+.app__navbar-login {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.app__navbar-login a {
+    margin: 0 1rem;
+    text-decoration: none;
+    color: var(--color-white);
+    transition: color 0.3s ease;
+}
+
+.app__navbar-login a:hover {
+    color: var(--color-golden);
+}
+
+.app__navbar-login div {
+    width: 1px;
+    height: 30px;
+    background-color: var(--color-grey); /* Separator line color */
+}
+
+/* Mobile Menu (Small Screens) */
+.app__navbar-smallscreen {
+    display: none; /* Hidden by default on larger screens */
+}
+
+.app__navbar-smallscreen_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--color-black);
+    transition: 0.5s ease;
+    flex-direction: column;
+    z-index: 5; /* Ensure it's on top of other content */
+}
+
+.overlay__close {
+    font-size: 27px;
+    color: var(--color-golden);
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.app__navbar-smallscreen_links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.app__navbar-smallscreen_links li {
+    margin: 2rem;
+    cursor: pointer;
+}
+
+.app__navbar-smallscreen_links li:hover {
+    color: var(--color-grey);
+}
+
+.app__navbar-smallscreen_links li a {
+    color: var(--color-golden);
+    font-size: 2rem;
+    font-family: var(--font-base);
+    text-decoration: none;
+}
+
+.app__navbar-smallscreen_links li a:hover {
+    color: var(--color-white);
+}
+
+/* Animation for mobile menu */
+.slide-bottom {
+    -webkit-animation: slide-bottom 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+	        animation: slide-bottom 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+@-webkit-keyframes slide-bottom {
+  0% {
+    -webkit-transform: translateY(-100%);
+            transform: translateY(-100%);
+  }
+  100% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+}
+@keyframes slide-bottom {
+  0% {
+    -webkit-transform: translateY(-100%);
+            transform: translateY(-100%);
+  }
+  100% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+}
+
+/* Media Queries for Responsiveness */
+@media screen and (max-width: 1150px) {
+    .app__navbar-links {
+        display: none; /* Hide main links on smaller screens */
+    }
+    .app__navbar-login {
+        display: none; /* Hide login section on smaller screens */
+    }
+    .app__navbar-smallscreen {
+        display: flex; /* Show mobile menu icon */
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .app__navbar {
+        padding: 1rem;
+    }
+    .app__navbar-logo {
+        /* Adjust logo size for very small screens if needed */
+    }
+    .app__navbar-smallscreen_links li a {
+        font-size: 1.5rem; /* Smaller font for mobile links */
+    }
+}

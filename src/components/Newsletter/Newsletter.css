@@ -1,0 +1,101 @@
+/* src/components/Newsletter/Newsletter.css */
+.app__newsletter {
+    padding: 4rem 2rem;
+    background: var(--color-black); /* Assuming you have a CSS variable for black */
+    border: 1px solid var(--color-golden); /* Assuming you have a CSS variable for golden */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+.app__newsletter-heading {
+    margin-bottom: 2rem;
+}
+
+.app__newsletter-heading h1 {
+    color: var(--color-golden);
+    margin-bottom: 1rem;
+}
+
+.app__newsletter-heading p {
+    color: var(--color-white);
+}
+
+.app__newsletter-input {
+    width: 100%;
+    max-width: 700px; /* Limit width on larger screens */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* Allow input and button to wrap on small screens */
+}
+
+.app__newsletter-input input {
+    width: 100%;
+    border: 1px solid var(--color-golden);
+    background: var(--color-black);
+    border-radius: 5px;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-base);
+    color: var(--color-white);
+    font-size: 1rem;
+    margin-right: 1rem; /* Space between input and button */
+    margin-bottom: 1rem; /* Space for wrapping on small screens */
+    outline: none;
+}
+
+.app__newsletter-input input::placeholder {
+    color: var(--color-grey);
+}
+
+.app__newsletter-input button {
+    background-color: var(--color-golden);
+    color: var(--color-black);
+    font-family: var(--font-alt);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 28px;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.app__newsletter-input button:hover {
+    background-color: #dcb35f; /* Slightly darker golden on hover */
+}
+
+/* Responsive adjustments */
+@media screen and (min-width: 1000px) {
+    .app__newsletter-input {
+        flex-direction: row; /* Align horizontally on larger screens */
+        justify-content: center;
+    }
+    .app__newsletter-input input {
+        width: 60%; /* Take more width on larger screens */
+        margin-bottom: 0;
+    }
+    .app__newsletter-input button {
+        margin-left: 1rem; /* Adjust spacing */
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .app__newsletter-heading h1 {
+        font-size: 3rem;
+        line-height: 48px;
+    }
+    .app__newsletter-input input,
+    .app__newsletter-input button {
+        width: 100%;
+        margin-right: 0;
+    }
+    .app__newsletter-input button {
+        margin-top: 1rem;
+    }
+}

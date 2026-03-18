@@ -1,0 +1,99 @@
+/* src/components/layout/Footer/Footer.css */
+.app__footer {
+    position: relative; /* Needed for FooterOverlay absolute positioning */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: var(--color-black); /* Default background, overlay will cover */
+    padding-top: 0; /* Newsletter has its own top margin */
+}
+
+.app__footer-links {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 5rem; /* Space between newsletter and footer links */
+    padding: 1rem 0; /* Padding for the links section */
+    flex-wrap: wrap; /* Allows sections to wrap on smaller screens */
+    text-align: center;
+}
+
+.app__footer-links_contact,
+.app__footer-links_logo,
+.app__footer-links_work {
+    flex: 1; /* Distribute space equally */
+    margin: 1rem; /* Margin around each section */
+    min-width: 250px; /* Minimum width before wrapping */
+}
+
+.app__footer-links_logo img:first-child {
+    width: 110px; /* Adjust logo size */
+    margin-bottom: 0.75rem;
+}
+
+.app__footer-links_work p:first-child {
+    margin-bottom: 1rem;
+}
+
+.app__footer-links_logo .spoon__img {
+    width: 45px;
+}
+
+.app__footer-links_icons {
+    margin-top: 0.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem; /* Space between icons */
+}
+
+.app__footer-links_icons svg {
+    color: var(--color-white);
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.app__footer-links_icons svg:hover {
+    color: var(--color-golden);
+}
+
+.app__footer-headtext {
+    font-family: var(--font-base);
+    color: var(--color-white);
+    font-size: 32px;
+    line-height: 41.6px;
+    margin-bottom: 1rem;
+}
+
+.footer__copyright {
+    margin-top: 3rem;
+}
+
+/* Responsive adjustments for Footer */
+@media screen and (max-width: 1150px) {
+    .app__footer-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .app__footer-links_contact,
+    .app__footer-links_logo,
+    .app__footer-links_work {
+        margin: 2rem 0;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .section__padding {
+        padding: 4rem 2rem;
+    }
+}
+
+@media screen and (max-width: 350px) {
+    .app__footer-links_logo img:first-child {
+        width: 80px;
+    }
+}

@@ -1,0 +1,17 @@
+/* src/containers/FindUs/FindUs.css */
+/* Uses common .app__wrapper, .app__wrapper_info, .app__wrapper_img classes */
+
+.app__wrapper-content p {
+    color: var(--color-grey);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 900px) {
+    /* app__wrapper handles column direction for small screens */
+    .app__wrapper_img {
+        order: 1; /* Puts image above content on small screens */
+    }
+    .app__wrapper_info {
+        order: 2;
+    }
+}
